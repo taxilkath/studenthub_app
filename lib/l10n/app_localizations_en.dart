@@ -91,4 +91,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingNext => 'This screen is being built next.';
+
+  @override
+  String get greetingNoName => 'How can we help?';
+
+  @override
+  String get yourLatestTicket => 'Your latest ticket';
+
+  @override
+  String get stepReceived => 'Received';
+
+  @override
+  String get stageNew => 'New';
+
+  @override
+  String get stageInProgress => 'In progress';
+
+  @override
+  String get stageWaitingForYou => 'Waiting for you';
+
+  @override
+  String get stageResolved => 'Resolved';
+
+  @override
+  String get stageClosed => 'Closed';
+
+  @override
+  String get noTicketsYet => 'No tickets yet';
+
+  @override
+  String get noTicketsYetHint =>
+      'When you raise a request, you can follow it here.';
+
+  @override
+  String get noTicketsMatch => 'No tickets match your search.';
+
+  @override
+  String get ticketsLoadError => 'Couldn\'t load your tickets.';
+
+  @override
+  String get popularAnswers => 'Popular answers';
+
+  @override
+  String get quickLinks => 'Quick links';
+
+  @override
+  String get helpArticles => 'Help articles';
+
+  @override
+  String get searchTickets => 'Search by title or number';
+
+  @override
+  String get sortLatestChange => 'Latest change';
+
+  @override
+  String get sortState => 'State';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get conversation => 'Conversation';
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String minutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yesterday => 'yesterday';
+
+  @override
+  String daysAgo(int count) {
+    return '$count days ago';
+  }
 }

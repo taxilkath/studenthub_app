@@ -10,6 +10,8 @@ class AppConfig {
 
   final Map<String, Object?> _settings;
 
+  Object? setting(String name) => _settings[name];
+
   Color get appColor => BrandColors.parseAppColor(_settings['studenthub_app_color']);
   String get productName => _settings['product_name'] as String? ?? 'Student Hub';
   bool get microsoftSignIn => _settings['auth_microsoft_office365'] == true;

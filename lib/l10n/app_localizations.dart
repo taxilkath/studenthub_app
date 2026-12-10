@@ -246,6 +246,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This screen is being built next.'**
   String get comingNext;
+
+  /// No description provided for @greetingNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help?'**
+  String get greetingNoName;
+
+  /// No description provided for @yourLatestTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest ticket'**
+  String get yourLatestTicket;
+
+  /// No description provided for @stepReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get stepReceived;
+
+  /// No description provided for @stageNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get stageNew;
+
+  /// No description provided for @stageInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get stageInProgress;
+
+  /// No description provided for @stageWaitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get stageWaitingForYou;
+
+  /// No description provided for @stageResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get stageResolved;
+
+  /// No description provided for @stageClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get stageClosed;
+
+  /// No description provided for @noTicketsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No tickets yet'**
+  String get noTicketsYet;
+
+  /// No description provided for @noTicketsYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When you raise a request, you can follow it here.'**
+  String get noTicketsYetHint;
+
+  /// No description provided for @noTicketsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No tickets match your search.'**
+  String get noTicketsMatch;
+
+  /// No description provided for @ticketsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your tickets.'**
+  String get ticketsLoadError;
+
+  /// No description provided for @popularAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular answers'**
+  String get popularAnswers;
+
+  /// No description provided for @quickLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick links'**
+  String get quickLinks;
+
+  /// No description provided for @helpArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Help articles'**
+  String get helpArticles;
+
+  /// No description provided for @searchTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title or number'**
+  String get searchTickets;
+
+  /// No description provided for @sortLatestChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest change'**
+  String get sortLatestChange;
+
+  /// No description provided for @sortState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get sortState;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation'**
+  String get conversation;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute ago} other{{count} minutes ago}}'**
+  String minutesAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String hoursAgo(int count);
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get yesterday;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days ago'**
+  String daysAgo(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -37,6 +37,7 @@ ThemeData buildAppTheme(Color appColor) {
       backgroundColor: appColor,
       foregroundColor: Colors.white,
       elevation: 0,
+      scrolledUnderElevation: 0,
       centerTitle: false,
       systemOverlayStyle: SystemUiOverlayStyle.light,
       titleTextStyle: const TextStyle(

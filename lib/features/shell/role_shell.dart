@@ -6,6 +6,9 @@ import '../../core/auth/auth_controller.dart';
 import '../../core/auth/current_user.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../student/state/student_providers.dart';
+import '../student/ui/student_home_screen.dart';
+import '../student/ui/student_tickets_screen.dart';
 
 class ShellTab {
   const ShellTab(this.label, this.icon, this.selectedIcon);
@@ -48,6 +51,22 @@ class RoleShell extends ConsumerStatefulWidget {
 class _RoleShellState extends ConsumerState<RoleShell> {
   int _tab = 0;
 
+  void _openTab(int index) {
+    // The student's lists are loaded again each time their tab opens, so they show changes made since.
+    if (widget.user.role == Role.student && index == _studentTicketsTab) ref.invalidate(myTicketsProvider);
+    if (widget.user.role == Role.student && index == 0) ref.invalidate(latestTicketProvider);
+    setState(() => _tab = index);
+  }
+
+  Widget _page(int index, ShellTab tab) {
+    if (widget.user.role != Role.student) return _PlaceholderPage(tab: tab);
+    return switch (index) {
+      0 => StudentHomeScreen(user: widget.user, onNewRequest: () => _openTab(1)),
+      _studentTicketsTab => const StudentTicketsScreen(),
+      _ => _PlaceholderPage(tab: tab),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -67,13 +86,12 @@ class _RoleShellState extends ConsumerState<RoleShell> {
       body: IndexedStack(
         index: _tab,
         children: [
-          for (final (index, tab) in tabs.indexed)
-            _PlaceholderPage(tab: tab, greeting: index == 0 ? l10n.greeting(widget.user.firstname) : null),
+          for (final (index, tab) in tabs.indexed) _page(index, tab),
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (index) => setState(() => _tab = index),
+        onDestinationSelected: _openTab,
         destinations: [
           for (final tab in tabs)
             NavigationDestination(icon: Icon(tab.icon), selectedIcon: Icon(tab.selectedIcon), label: tab.label),
@@ -83,11 +101,12 @@ class _RoleShellState extends ConsumerState<RoleShell> {
   }
 }
 
+const _studentTicketsTab = 2;
+
 class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({required this.tab, this.greeting});
+  const _PlaceholderPage({required this.tab});
 
   final ShellTab tab;
-  final String? greeting;
 
   @override
   Widget build(BuildContext context) {
@@ -96,10 +115,6 @@ class _PlaceholderPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        if (greeting != null) ...[
-          Text(greeting!, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 16),
-        ],
         Card(
           child: ListTile(
             leading: Icon(tab.selectedIcon, color: Theme.of(context).colorScheme.primary),
