@@ -49,7 +49,7 @@
   "stageMessageInProgress": "Our team is working on this. We'll update you here.",
   "stageMessageWaitingForYou": "We've replied and need something from you. Open the ticket to answer.",
   "stageMessageResolved": "We think this is sorted. If it isn't, open the ticket and let us know.",
-  "stageMessageClosed": "This ticket is closed. If you still need help, start a new request.",
+  "stageMessageClosed": "This ticket is closed. Open it if you still need help.",
   "myAccount": "My account",
   "stageNew": "New",
   "stageInProgress": "In progress",

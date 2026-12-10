@@ -120,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stageMessageResolved => 'We think this is sorted. If it isn\'t, open the ticket and let us know.';
 
   @override
-  String get stageMessageClosed => 'This ticket is closed. If you still need help, start a new request.';
+  String get stageMessageClosed => 'This ticket is closed. Open it if you still need help.';
 
   @override
   String get myAccount => 'My account';

@@ -301,7 +301,7 @@ abstract class AppLocalizations {
   /// No description provided for @stageMessageClosed.
   ///
   /// In en, this message translates to:
-  /// **'This ticket is closed. If you still need help, start a new request.'**
+  /// **'This ticket is closed. Open it if you still need help.'**
   String get stageMessageClosed;
 
   /// No description provided for @myAccount.
