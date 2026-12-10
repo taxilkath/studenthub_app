@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../student/state/student_providers.dart';
 import '../student/ui/student_home_screen.dart';
 import '../student/ui/student_tickets_screen.dart';
+import 'shell_tab_request.dart';
 
 class ShellTab {
   const ShellTab(this.label, this.icon, this.selectedIcon);
@@ -72,6 +73,13 @@ class _RoleShellState extends ConsumerState<RoleShell> {
     final l10n = AppLocalizations.of(context);
     final tabs = tabsFor(widget.user.role, l10n);
 
+    ref.listen(shellTabRequestProvider, (_, tab) {
+      if (tab == null) return;
+      ref.read(shellTabRequestProvider.notifier).handled();
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      _openTab(tab);
+    });
+
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 16,
@@ -83,12 +91,7 @@ class _RoleShellState extends ConsumerState<RoleShell> {
           ),
         ],
       ),
-      body: IndexedStack(
-        index: _tab,
-        children: [
-          for (final (index, tab) in tabs.indexed) _page(index, tab),
-        ],
-      ),
+      body: IndexedStack(index: _tab, children: [for (final (index, tab) in tabs.indexed) _page(index, tab)]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: _openTab,
@@ -116,7 +119,12 @@ class _BrandTitle extends StatelessWidget {
         const SizedBox(width: 10),
         Text(
           AppLocalizations.of(context).productName,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: BrandColors.ink, letterSpacing: -0.2),
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: BrandColors.ink,
+            letterSpacing: -0.2,
+          ),
         ),
       ],
     );

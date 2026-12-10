@@ -147,10 +147,7 @@ class _LatestTicketPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 190,
-      decoration: BoxDecoration(
-        color: BrandColors.raised,
-        borderRadius: BorderRadius.circular(20),
-      ),
+      decoration: BoxDecoration(color: BrandColors.raised, borderRadius: BorderRadius.circular(20)),
     ).animate(onPlay: (controller) => controller.repeat()).shimmer(duration: 1200.ms);
   }
 }
@@ -163,7 +160,10 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
-    child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: BrandColors.ink)),
+    child: Text(
+      text,
+      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: BrandColors.ink),
+    ),
   );
 }
 

@@ -55,10 +55,7 @@ class ApiClient {
 
   /// Runs a GraphQL operation and returns its `data`, or throws the first error.
   Future<Map<String, dynamic>> graphql(String query, {Map<String, dynamic>? variables}) async {
-    final response = await dio.post<Map<String, dynamic>>(
-      '/graphql',
-      data: {'query': query, 'variables': ?variables},
-    );
+    final response = await dio.post<Map<String, dynamic>>('/graphql', data: {'query': query, 'variables': ?variables});
     final body = response.data ?? const {};
     final errors = body['errors'];
     if (errors is List && errors.isNotEmpty) {

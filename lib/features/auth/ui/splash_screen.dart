@@ -24,10 +24,10 @@ class SplashScreen extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('assets/branding/student_hub_logo.png', width: 96)
-                  .animate()
-                  .fadeIn(duration: 300.ms)
-                  .scale(begin: const Offset(0.9, 0.9), curve: Curves.easeOutBack),
+              Image.asset(
+                'assets/branding/student_hub_logo.png',
+                width: 96,
+              ).animate().fadeIn(duration: 300.ms).scale(begin: const Offset(0.9, 0.9), curve: Curves.easeOutBack),
               const SizedBox(height: 20),
               Text(
                 AppLocalizations.of(context).productName,

@@ -24,10 +24,7 @@ class LatestTicketCard extends StatelessWidget {
 
     final status = Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: colour.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(color: colour.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -84,7 +81,10 @@ class LatestTicketCard extends StatelessWidget {
               if (reduceMotion)
                 status
               else
-                status.animate().fadeIn(delay: 150.ms, duration: 300.ms).slideX(begin: 0.03, curve: Curves.easeOutCubic),
+                status
+                    .animate()
+                    .fadeIn(delay: 150.ms, duration: 300.ms)
+                    .slideX(begin: 0.03, curve: Curves.easeOutCubic),
               const SizedBox(height: 4),
               Align(
                 alignment: Alignment.centerRight,
@@ -93,7 +93,10 @@ class LatestTicketCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(l10n.viewTicket, style: TextStyle(color: primary, fontWeight: FontWeight.w600)),
+                      Text(
+                        l10n.viewTicket,
+                        style: TextStyle(color: primary, fontWeight: FontWeight.w600),
+                      ),
                       Icon(Icons.chevron_right, color: primary, size: 20),
                     ],
                   ),

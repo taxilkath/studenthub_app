@@ -13,11 +13,7 @@ ThemeData buildAppTheme(Color appColor) {
     surface: BrandColors.card,
     onSurface: BrandColors.ink,
     error: BrandColors.danger,
-  ).copyWith(
-    outline: BrandColors.line,
-    outlineVariant: BrandColors.raised,
-    onSurfaceVariant: BrandColors.textDim,
-  );
+  ).copyWith(outline: BrandColors.line, outlineVariant: BrandColors.raised, onSurfaceVariant: BrandColors.textDim);
 
   final rounded = RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
 
@@ -95,9 +91,7 @@ ThemeData buildAppTheme(Color appColor) {
       indicatorColor: appColor.withValues(alpha: 0.12),
       surfaceTintColor: Colors.transparent,
       iconTheme: WidgetStateProperty.resolveWith(
-        (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? appColor : BrandColors.textDim,
-        ),
+        (states) => IconThemeData(color: states.contains(WidgetState.selected) ? appColor : BrandColors.textDim),
       ),
     ),
     dividerTheme: const DividerThemeData(color: BrandColors.line, space: 1),

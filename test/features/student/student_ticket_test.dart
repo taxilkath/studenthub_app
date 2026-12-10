@@ -2,8 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studenthub_app/features/student/data/student_ticket.dart';
 import 'package:studenthub_app/features/student/ui/student_tickets_screen.dart';
 
-StudentTicket ticket(int id, TicketStage stage, DateTime updatedAt, {String title = 'Ticket', String number = '1000'}) =>
-    StudentTicket(id: id, number: number, title: title, updatedAt: updatedAt, stage: stage);
+StudentTicket ticket(
+  int id,
+  TicketStage stage,
+  DateTime updatedAt, {
+  String title = 'Ticket',
+  String number = '1000',
+}) => StudentTicket(id: id, number: number, title: title, updatedAt: updatedAt, stage: stage);
 
 void main() {
   group('ticketStage, as the web app decides it', () {

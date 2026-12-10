@@ -83,7 +83,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Text(l10n.welcomeBack, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+                                Text(
+                                  l10n.welcomeBack,
+                                  style: Theme.of(context).textTheme.headlineSmall
+                                      ?.copyWith(fontWeight: FontWeight.w700),
+                                ),
                                 const SizedBox(height: 4),
                                 Text(l10n.useWorkOrSchoolAccount, style: const TextStyle(color: BrandColors.textDim)),
                                 const SizedBox(height: 24),
@@ -171,9 +175,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   void _openMicrosoftSignIn(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const MicrosoftSignInScreen()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const MicrosoftSignInScreen()));
   }
 }
 

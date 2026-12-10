@@ -15,7 +15,11 @@ class FakeServer implements HttpClientAdapter {
       responses.add((body, headers));
 
   @override
-  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     requests.add(options);
     final (body, headers) = responses.removeAt(0);
     return ResponseBody.fromString(
@@ -38,12 +42,17 @@ void main() {
 
   setUp(() {
     server = FakeServer();
-    api = ApiClient(dio: Dio(BaseOptions(baseUrl: 'https://hub.test'))..httpClientAdapter = server, cookies: CookieJar());
+    api = ApiClient(
+      dio: Dio(BaseOptions(baseUrl: 'https://hub.test'))..httpClientAdapter = server,
+      cookies: CookieJar(),
+    );
   });
 
   test('returns the data of a GraphQL answer', () async {
     server.reply({
-      'data': {'session': {'id': 'abc'}},
+      'data': {
+        'session': {'id': 'abc'},
+      },
     });
 
     final data = await api.graphql('query session { session { id } }');
@@ -55,7 +64,10 @@ void main() {
   test('turns a GraphQL error into an exception with its type', () async {
     server.reply({
       'errors': [
-        {'message': 'Authentication required', 'extensions': {'type': 'Exceptions::NotAuthorized'}},
+        {
+          'message': 'Authentication required',
+          'extensions': {'type': 'Exceptions::NotAuthorized'},
+        },
       ],
     });
 
@@ -69,7 +81,12 @@ void main() {
 
   test('sends back the CSRF token the server last gave', () async {
     server
-      ..reply({'data': {}}, headers: {'CSRF-Token': ['token-1']})
+      ..reply(
+        {'data': {}},
+        headers: {
+          'CSRF-Token': ['token-1'],
+        },
+      )
       ..reply({'data': {}});
 
     await api.graphql('query a { a }');

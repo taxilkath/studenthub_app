@@ -26,7 +26,11 @@
   "account": "Account",
   "greeting": "Hello, {name}",
   "@greeting": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "comingNext": "This screen is being built next.",
   "greetingNoName": "Hello",
@@ -34,7 +38,11 @@
   "yourLatestTicket": "Your latest ticket",
   "updatedAt": "Updated {time}",
   "@updatedAt": {
-    "placeholders": { "time": { "type": "String" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "viewTicket": "View ticket",
   "stageMessageReceived": "We've received your request. Someone from the team will pick it up soon.",
@@ -59,13 +67,84 @@
   "sortLatestChange": "Latest change",
   "sortState": "State",
   "showMore": "Show more",
-  "conversation": "Conversation",
   "justNow": "just now",
   "minutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
-  "@minutesAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
-  "@hoursAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "yesterday": "yesterday",
   "daysAgo": "{count} days ago",
-  "@daysAgo": { "placeholders": { "count": { "type": "int" } } }
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestReceived": "Received",
+  "requestWithTeam": "With the team",
+  "requestInProgress": "Being worked on",
+  "requestWaitingForYou": "Waiting for you",
+  "requestOnHold": "On hold",
+  "requestReview": "Being reviewed",
+  "requestResolved": "Resolved",
+  "requestClosed": "Closed",
+  "requestNoteReceived": "We have your request and will pass it to the right team.",
+  "requestNoteWithTeam": "The team has your request and will start on it soon.",
+  "requestNoteInProgress": "Someone is working on your request.",
+  "requestNoteWaitingForYou": "We have asked you something. Reply below to continue.",
+  "requestNoteOnHold": "Your request is on hold for now. We will pick it up again.",
+  "requestNoteReview": "Your request is being reviewed before we continue.",
+  "requestNoteResolved": "We think this is fixed. If it is not, you can reopen it.",
+  "requestNoteClosed": "This request is closed.",
+  "ticketLoadError": "Couldn't load this ticket. Check your connection and try again.",
+  "noMessagesYet": "No messages yet. Write below to contact the team.",
+  "you": "You",
+  "studentSupport": "Student Support",
+  "today": "Today",
+  "yesterdayTitle": "Yesterday",
+  "writeMessage": "Write a message…",
+  "tellUsWhatIsWrong": "Tell us what is still not working…",
+  "message": "Message",
+  "send": "Send",
+  "sendingReopens": "Sending a message opens this request again.",
+  "cannotReopen": "This request is closed and cannot be reopened. Raise a new ticket if you still need help.",
+  "newTicket": "New ticket",
+  "didThisSolve": "Did this solve your problem?",
+  "yesThanks": "Yes, thanks",
+  "noStillNotFixed": "No, still not fixed",
+  "greatHowDidWeDo": "Great! How did we do?",
+  "gladItIsSorted": "Glad it is sorted. Thank you!",
+  "youRatedOurSupport": "You rated our support",
+  "starsOfFive": "{count} of 5 stars",
+  "@starsOfFive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thanksForFeedback": "Thank you for your feedback.",
+  "requestClosedNotice": "Your request is closed.",
+  "somethingWentWrong": "Something went wrong. Please try again.",
+  "ticketDetails": "Ticket details",
+  "details": "Details",
+  "files": "Files",
+  "fromTeam": "From the team",
+  "openFileFailed": "Couldn't open this file.",
+  "yourAgentIsOnline": "Your agent is online",
+  "agentsOnline": "Agents online",
+  "showLess": "Show less"
 }

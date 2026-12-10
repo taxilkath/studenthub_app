@@ -15,9 +15,7 @@ class CurrentUser {
     firstname: user['firstname'] as String? ?? '',
     fullname: user['fullname'] as String? ?? '',
     email: user['email'] as String? ?? '',
-    permissions: ((user['permissions'] as Map<String, dynamic>?)?['names'] as List? ?? const [])
-        .cast<String>()
-        .toSet(),
+    permissions: ((user['permissions'] as Map<String, dynamic>?)?['names'] as List? ?? const []).cast<String>().toSet(),
   );
 
   final String id;

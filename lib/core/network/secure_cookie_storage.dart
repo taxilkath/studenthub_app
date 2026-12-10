@@ -3,8 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// Keeps the session cookie in the Keychain / Keystore instead of a plain file.
 class SecureCookieStorage implements Storage {
-  SecureCookieStorage([FlutterSecureStorage? storage])
-    : _storage = storage ?? const FlutterSecureStorage();
+  SecureCookieStorage([FlutterSecureStorage? storage]) : _storage = storage ?? const FlutterSecureStorage();
 
   static const _prefix = 'cookies.';
 

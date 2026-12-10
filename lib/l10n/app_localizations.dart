@@ -61,8 +61,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,8 +69,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,11 +80,10 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
@@ -409,12 +406,6 @@ abstract class AppLocalizations {
   /// **'Show more'**
   String get showMore;
 
-  /// No description provided for @conversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Conversation'**
-  String get conversation;
-
   /// No description provided for @justNow.
   ///
   /// In en, this message translates to:
@@ -444,10 +435,291 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} days ago'**
   String daysAgo(int count);
+
+  /// No description provided for @requestReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get requestReceived;
+
+  /// No description provided for @requestWithTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'With the team'**
+  String get requestWithTeam;
+
+  /// No description provided for @requestInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Being worked on'**
+  String get requestInProgress;
+
+  /// No description provided for @requestWaitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get requestWaitingForYou;
+
+  /// No description provided for @requestOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get requestOnHold;
+
+  /// No description provided for @requestReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Being reviewed'**
+  String get requestReview;
+
+  /// No description provided for @requestResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get requestResolved;
+
+  /// No description provided for @requestClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get requestClosed;
+
+  /// No description provided for @requestNoteReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'We have your request and will pass it to the right team.'**
+  String get requestNoteReceived;
+
+  /// No description provided for @requestNoteWithTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'The team has your request and will start on it soon.'**
+  String get requestNoteWithTeam;
+
+  /// No description provided for @requestNoteInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone is working on your request.'**
+  String get requestNoteInProgress;
+
+  /// No description provided for @requestNoteWaitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'We have asked you something. Reply below to continue.'**
+  String get requestNoteWaitingForYou;
+
+  /// No description provided for @requestNoteOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is on hold for now. We will pick it up again.'**
+  String get requestNoteOnHold;
+
+  /// No description provided for @requestNoteReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is being reviewed before we continue.'**
+  String get requestNoteReview;
+
+  /// No description provided for @requestNoteResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'We think this is fixed. If it is not, you can reopen it.'**
+  String get requestNoteResolved;
+
+  /// No description provided for @requestNoteClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is closed.'**
+  String get requestNoteClosed;
+
+  /// No description provided for @ticketLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this ticket. Check your connection and try again.'**
+  String get ticketLoadError;
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Write below to contact the team.'**
+  String get noMessagesYet;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @studentSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Support'**
+  String get studentSupport;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterdayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterdayTitle;
+
+  /// No description provided for @writeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get writeMessage;
+
+  /// No description provided for @tellUsWhatIsWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what is still not working…'**
+  String get tellUsWhatIsWrong;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @sendingReopens.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending a message opens this request again.'**
+  String get sendingReopens;
+
+  /// No description provided for @cannotReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is closed and cannot be reopened. Raise a new ticket if you still need help.'**
+  String get cannotReopen;
+
+  /// No description provided for @newTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'New ticket'**
+  String get newTicket;
+
+  /// No description provided for @didThisSolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Did this solve your problem?'**
+  String get didThisSolve;
+
+  /// No description provided for @yesThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, thanks'**
+  String get yesThanks;
+
+  /// No description provided for @noStillNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'No, still not fixed'**
+  String get noStillNotFixed;
+
+  /// No description provided for @greatHowDidWeDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Great! How did we do?'**
+  String get greatHowDidWeDo;
+
+  /// No description provided for @gladItIsSorted.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad it is sorted. Thank you!'**
+  String get gladItIsSorted;
+
+  /// No description provided for @youRatedOurSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated our support'**
+  String get youRatedOurSupport;
+
+  /// No description provided for @starsOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 5 stars'**
+  String starsOfFive(int count);
+
+  /// No description provided for @thanksForFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your feedback.'**
+  String get thanksForFeedback;
+
+  /// No description provided for @requestClosedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is closed.'**
+  String get requestClosedNotice;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get somethingWentWrong;
+
+  /// No description provided for @ticketDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket details'**
+  String get ticketDetails;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @files.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get files;
+
+  /// No description provided for @fromTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'From the team'**
+  String get fromTeam;
+
+  /// No description provided for @openFileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this file.'**
+  String get openFileFailed;
+
+  /// No description provided for @yourAgentIsOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent is online'**
+  String get yourAgentIsOnline;
+
+  /// No description provided for @agentsOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents online'**
+  String get agentsOnline;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -456,8 +728,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

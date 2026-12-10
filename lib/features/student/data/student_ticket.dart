@@ -84,7 +84,9 @@ class QuickLink {
     return setting
         .whereType<Map<String, dynamic>>()
         .map((link) => (label: '${link['label'] ?? ''}'.trim(), url: Uri.tryParse('${link['url'] ?? ''}')))
-        .where((link) => link.label.isNotEmpty && link.url != null && const {'http', 'https'}.contains(link.url!.scheme))
+        .where(
+          (link) => link.label.isNotEmpty && link.url != null && const {'http', 'https'}.contains(link.url!.scheme),
+        )
         .where((link) => link.url!.host.isNotEmpty)
         .map((link) => QuickLink(label: link.label, url: link.url!))
         .toList();

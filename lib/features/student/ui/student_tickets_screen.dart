@@ -155,10 +155,16 @@ class _Message extends StatelessWidget {
         const SizedBox(height: 48),
         const Icon(Icons.confirmation_number_outlined, size: 48, color: BrandColors.textDim),
         const SizedBox(height: 12),
-        Text(text, textAlign: TextAlign.center, style: const TextStyle(color: BrandColors.textDim)),
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: BrandColors.textDim),
+        ),
         if (onRetry != null) ...[
           const SizedBox(height: 16),
-          Center(child: TextButton(onPressed: onRetry, child: Text(AppLocalizations.of(context).retry))),
+          Center(
+            child: TextButton(onPressed: onRetry, child: Text(AppLocalizations.of(context).retry)),
+          ),
         ],
       ],
     );

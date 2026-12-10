@@ -46,16 +46,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
-  String get signInNetworkError =>
-      'Couldn\'t reach Student Hub. Check your connection and try again.';
+  String get signInNetworkError => 'Couldn\'t reach Student Hub. Check your connection and try again.';
 
   @override
   String get microsoftSignInFailed =>
       'Microsoft sign-in didn\'t finish. Please try again, or ask Student Support if your account isn\'t set up yet.';
 
   @override
-  String get serverNotSet =>
-      'This build has no server address. Run it with --dart-define=SERVER_URL=https://…';
+  String get serverNotSet => 'This build has no server address. Run it with --dart-define=SERVER_URL=https://…';
 
   @override
   String get retry => 'Try again';
@@ -110,24 +108,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewTicket => 'View ticket';
 
   @override
-  String get stageMessageReceived =>
-      'We\'ve received your request. Someone from the team will pick it up soon.';
+  String get stageMessageReceived => 'We\'ve received your request. Someone from the team will pick it up soon.';
 
   @override
-  String get stageMessageInProgress =>
-      'Our team is working on this. We\'ll update you here.';
+  String get stageMessageInProgress => 'Our team is working on this. We\'ll update you here.';
 
   @override
-  String get stageMessageWaitingForYou =>
-      'We\'ve replied and need something from you. Open the ticket to answer.';
+  String get stageMessageWaitingForYou => 'We\'ve replied and need something from you. Open the ticket to answer.';
 
   @override
-  String get stageMessageResolved =>
-      'We think this is sorted. If it isn\'t, open the ticket and let us know.';
+  String get stageMessageResolved => 'We think this is sorted. If it isn\'t, open the ticket and let us know.';
 
   @override
-  String get stageMessageClosed =>
-      'This ticket is closed. If you still need help, start a new request.';
+  String get stageMessageClosed => 'This ticket is closed. If you still need help, start a new request.';
 
   @override
   String get myAccount => 'My account';
@@ -151,8 +144,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTicketsYet => 'No tickets yet';
 
   @override
-  String get noTicketsYetHint =>
-      'When you raise a request, you can follow it here.';
+  String get noTicketsYetHint => 'When you raise a request, you can follow it here.';
 
   @override
   String get noTicketsMatch => 'No tickets match your search.';
@@ -182,30 +174,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showMore => 'Show more';
 
   @override
-  String get conversation => 'Conversation';
-
-  @override
   String get justNow => 'just now';
 
   @override
   String minutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count minutes ago',
-      one: '1 minute ago',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count minutes ago', one: '1 minute ago');
     return '$_temp0';
   }
 
   @override
   String hoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count hours ago',
-      one: '1 hour ago',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hours ago', one: '1 hour ago');
     return '$_temp0';
   }
 
@@ -216,4 +195,148 @@ class AppLocalizationsEn extends AppLocalizations {
   String daysAgo(int count) {
     return '$count days ago';
   }
+
+  @override
+  String get requestReceived => 'Received';
+
+  @override
+  String get requestWithTeam => 'With the team';
+
+  @override
+  String get requestInProgress => 'Being worked on';
+
+  @override
+  String get requestWaitingForYou => 'Waiting for you';
+
+  @override
+  String get requestOnHold => 'On hold';
+
+  @override
+  String get requestReview => 'Being reviewed';
+
+  @override
+  String get requestResolved => 'Resolved';
+
+  @override
+  String get requestClosed => 'Closed';
+
+  @override
+  String get requestNoteReceived => 'We have your request and will pass it to the right team.';
+
+  @override
+  String get requestNoteWithTeam => 'The team has your request and will start on it soon.';
+
+  @override
+  String get requestNoteInProgress => 'Someone is working on your request.';
+
+  @override
+  String get requestNoteWaitingForYou => 'We have asked you something. Reply below to continue.';
+
+  @override
+  String get requestNoteOnHold => 'Your request is on hold for now. We will pick it up again.';
+
+  @override
+  String get requestNoteReview => 'Your request is being reviewed before we continue.';
+
+  @override
+  String get requestNoteResolved => 'We think this is fixed. If it is not, you can reopen it.';
+
+  @override
+  String get requestNoteClosed => 'This request is closed.';
+
+  @override
+  String get ticketLoadError => 'Couldn\'t load this ticket. Check your connection and try again.';
+
+  @override
+  String get noMessagesYet => 'No messages yet. Write below to contact the team.';
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get studentSupport => 'Student Support';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterdayTitle => 'Yesterday';
+
+  @override
+  String get writeMessage => 'Write a message…';
+
+  @override
+  String get tellUsWhatIsWrong => 'Tell us what is still not working…';
+
+  @override
+  String get message => 'Message';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get sendingReopens => 'Sending a message opens this request again.';
+
+  @override
+  String get cannotReopen =>
+      'This request is closed and cannot be reopened. Raise a new ticket if you still need help.';
+
+  @override
+  String get newTicket => 'New ticket';
+
+  @override
+  String get didThisSolve => 'Did this solve your problem?';
+
+  @override
+  String get yesThanks => 'Yes, thanks';
+
+  @override
+  String get noStillNotFixed => 'No, still not fixed';
+
+  @override
+  String get greatHowDidWeDo => 'Great! How did we do?';
+
+  @override
+  String get gladItIsSorted => 'Glad it is sorted. Thank you!';
+
+  @override
+  String get youRatedOurSupport => 'You rated our support';
+
+  @override
+  String starsOfFive(int count) {
+    return '$count of 5 stars';
+  }
+
+  @override
+  String get thanksForFeedback => 'Thank you for your feedback.';
+
+  @override
+  String get requestClosedNotice => 'Your request is closed.';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get ticketDetails => 'Ticket details';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get files => 'Files';
+
+  @override
+  String get fromTeam => 'From the team';
+
+  @override
+  String get openFileFailed => 'Couldn\'t open this file.';
+
+  @override
+  String get yourAgentIsOnline => 'Your agent is online';
+
+  @override
+  String get agentsOnline => 'Agents online';
+
+  @override
+  String get showLess => 'Show less';
 }

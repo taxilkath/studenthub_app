@@ -71,9 +71,8 @@ class _MicrosoftSignInScreenState extends ConsumerState<MicrosoftSignInScreen> {
 
   void _fail() {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).microsoftSignInFailed)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).microsoftSignInFailed)));
     Navigator.of(context).pop();
   }
 
@@ -94,11 +93,7 @@ class _MicrosoftSignInScreenState extends ConsumerState<MicrosoftSignInScreen> {
           child: AnimatedOpacity(
             opacity: _progress < 1 || _finishing ? 1 : 0,
             duration: const Duration(milliseconds: 200),
-            child: LinearProgressIndicator(
-              value: _finishing ? null : _progress,
-              minHeight: 3,
-              color: Colors.white,
-            ),
+            child: LinearProgressIndicator(value: _finishing ? null : _progress, minHeight: 3, color: Colors.white),
           ),
         ),
       ),

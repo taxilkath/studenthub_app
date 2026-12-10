@@ -13,25 +13,41 @@ class FakeServer implements HttpClientAdapter {
   final bodies = <String>[];
 
   @override
-  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     requests.add(options);
     bodies.add(requestStream == null ? '' : utf8.decode(await requestStream.expand((chunk) => chunk).toList()));
 
     if (options.path == '/api/v1/signshow') {
-      return ResponseBody.fromString('{}', 200, headers: {
-        'CSRF-Token': ['csrf-1'],
-        'set-cookie': ['_zammad_session_x=anonymous; path=/'],
-      });
+      return ResponseBody.fromString(
+        '{}',
+        200,
+        headers: {
+          'CSRF-Token': ['csrf-1'],
+          'set-cookie': ['_zammad_session_x=anonymous; path=/'],
+        },
+      );
     }
     if (options.path == '/auth/microsoft_office365') {
-      return ResponseBody.fromString('', 302, headers: {
-        'location': ['https://login.microsoftonline.com/tenant/oauth2/v2.0/authorize?state=s1'],
-      });
+      return ResponseBody.fromString(
+        '',
+        302,
+        headers: {
+          'location': ['https://login.microsoftonline.com/tenant/oauth2/v2.0/authorize?state=s1'],
+        },
+      );
     }
-    return ResponseBody.fromString('', 302, headers: {
-      'location': ['/mobile'],
-      'set-cookie': ['_zammad_session_x=signed-in; path=/'],
-    });
+    return ResponseBody.fromString(
+      '',
+      302,
+      headers: {
+        'location': ['/mobile'],
+        'set-cookie': ['_zammad_session_x=signed-in; path=/'],
+      },
+    );
   }
 
   @override
@@ -47,7 +63,10 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     server = FakeServer();
     cookies = CookieJar();
-    final api = ApiClient(dio: Dio(BaseOptions(baseUrl: 'https://hub.test'))..httpClientAdapter = server, cookies: cookies);
+    final api = ApiClient(
+      dio: Dio(BaseOptions(baseUrl: 'https://hub.test'))..httpClientAdapter = server,
+      cookies: cookies,
+    );
     signIn = MicrosoftSignIn(api);
   });
 
@@ -71,7 +90,10 @@ void main() {
 
   test('only the server\'s callback is caught', () {
     expect(signIn.isCallback(Uri.parse('https://hub.test/auth/microsoft_office365/callback?code=c')), isTrue);
-    expect(signIn.isCallback(Uri.parse('https://login.microsoftonline.com/auth/microsoft_office365/callback')), isFalse);
+    expect(
+      signIn.isCallback(Uri.parse('https://login.microsoftonline.com/auth/microsoft_office365/callback')),
+      isFalse,
+    );
     expect(signIn.isCallback(Uri.parse('https://hub.test/mobile')), isFalse);
   });
 
