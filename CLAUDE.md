@@ -39,4 +39,4 @@ HTTP only. The build plan and its phases are in `docs/PLAN.md`.
 ## Commands
 
 - `flutter pub get`, `flutter run`, `flutter test`, `flutter analyze`, `dart format .`
-- Server address for a run: `flutter run --dart-define=SERVER_URL=https://...`
+- Server: production `https://ticket.studenthub.ac` by default; another with `--dart-define=SERVER_URL=https://...`

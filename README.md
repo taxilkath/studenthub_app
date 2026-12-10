@@ -24,7 +24,8 @@ iOS builds need a Mac or a cloud build (Codemagic).
 ## Run
 
 ```sh
-flutter run --dart-define=SERVER_URL=https://<student hub server>
+flutter run                     # production, https://ticket.studenthub.ac
+flutter run --dart-define=SERVER_URL=https://<another server>
 flutter test
 flutter analyze
 ```
