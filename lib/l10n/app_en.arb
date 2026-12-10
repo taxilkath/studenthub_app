@@ -146,5 +146,84 @@
   "openFileFailed": "Couldn't open this file.",
   "yourAgentIsOnline": "Your agent is online",
   "agentsOnline": "Agents online",
-  "showLess": "Show less"
+  "showLess": "Show less",
+  "askCategoryNamed": "Hi {name}. What do you need help with? Type a few words or pick a category.",
+  "@askCategoryNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "askCategory": "What do you need help with? Type a few words or pick a category.",
+  "askSubCategory": "Which of these is it?",
+  "askSite": "Which site are you at?",
+  "askDescription": "Tell us what happened. A sentence or two is enough, and you can add photos.",
+  "yes": "Yes",
+  "no": "No",
+  "skipped": "Skipped",
+  "skip": "Skip",
+  "done": "Done",
+  "change": "Change",
+  "changeAnswer": "Change: {answer}",
+  "@changeAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "showAllCount": "Show all {count}",
+  "@showAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchRequestHint": "Type a few words, e.g. ID card",
+  "descriptionHint": "What happened? At least 10 characters",
+  "answerHint": "Your answer",
+  "nothingMatches": "Nothing matches. Pick a category, then choose Others.",
+  "descriptionTooShort": "Please write at least 10 characters.",
+  "wholeNumber": "Please enter a whole number.",
+  "pleaseAnswer": "Please answer to go on.",
+  "chooseDate": "Choose a date",
+  "chooseDateTime": "Choose a date and time",
+  "hereIsYourRequest": "Here is your request. Send it?",
+  "subject": "Subject",
+  "addPhotoOrFile": "Add a photo or file",
+  "adding": "Adding…",
+  "sendRequest": "Send request",
+  "sending": "Sending…",
+  "requestNotSent": "Your request could not be sent. Please try again.",
+  "sentAsTicket": "Sent as ticket #{number}",
+  "@sentAsTicket": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "sentNote": "We will reply in Student Hub and by email. You can add to it from the ticket at any time.",
+  "startAnother": "Start another request",
+  "creatingOff": "Raising requests is switched off. Please contact Student Support.",
+  "newRequestUnavailable": "New request is not available right now. Please try again in a moment.",
+  "uploadFailed": "Couldn't add {name}. Please try again.",
+  "@uploadFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFile": "Remove {name}",
+  "@removeFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studentHubTyping": "Student Hub is typing"
 }

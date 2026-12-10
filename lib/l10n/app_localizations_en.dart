@@ -339,4 +339,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showLess => 'Show less';
+
+  @override
+  String askCategoryNamed(String name) {
+    return 'Hi $name. What do you need help with? Type a few words or pick a category.';
+  }
+
+  @override
+  String get askCategory => 'What do you need help with? Type a few words or pick a category.';
+
+  @override
+  String get askSubCategory => 'Which of these is it?';
+
+  @override
+  String get askSite => 'Which site are you at?';
+
+  @override
+  String get askDescription => 'Tell us what happened. A sentence or two is enough, and you can add photos.';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get skipped => 'Skipped';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String changeAnswer(String answer) {
+    return 'Change: $answer';
+  }
+
+  @override
+  String showAllCount(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String get searchRequestHint => 'Type a few words, e.g. ID card';
+
+  @override
+  String get descriptionHint => 'What happened? At least 10 characters';
+
+  @override
+  String get answerHint => 'Your answer';
+
+  @override
+  String get nothingMatches => 'Nothing matches. Pick a category, then choose Others.';
+
+  @override
+  String get descriptionTooShort => 'Please write at least 10 characters.';
+
+  @override
+  String get wholeNumber => 'Please enter a whole number.';
+
+  @override
+  String get pleaseAnswer => 'Please answer to go on.';
+
+  @override
+  String get chooseDate => 'Choose a date';
+
+  @override
+  String get chooseDateTime => 'Choose a date and time';
+
+  @override
+  String get hereIsYourRequest => 'Here is your request. Send it?';
+
+  @override
+  String get subject => 'Subject';
+
+  @override
+  String get addPhotoOrFile => 'Add a photo or file';
+
+  @override
+  String get adding => 'Adding…';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get sending => 'Sending…';
+
+  @override
+  String get requestNotSent => 'Your request could not be sent. Please try again.';
+
+  @override
+  String sentAsTicket(String number) {
+    return 'Sent as ticket #$number';
+  }
+
+  @override
+  String get sentNote => 'We will reply in Student Hub and by email. You can add to it from the ticket at any time.';
+
+  @override
+  String get startAnother => 'Start another request';
+
+  @override
+  String get creatingOff => 'Raising requests is switched off. Please contact Student Support.';
+
+  @override
+  String get newRequestUnavailable => 'New request is not available right now. Please try again in a moment.';
+
+  @override
+  String uploadFailed(String name) {
+    return 'Couldn\'t add $name. Please try again.';
+  }
+
+  @override
+  String removeFile(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get studentHubTyping => 'Student Hub is typing';
 }

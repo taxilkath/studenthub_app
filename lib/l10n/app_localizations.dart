@@ -717,6 +717,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show less'**
   String get showLess;
+
+  /// No description provided for @askCategoryNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {name}. What do you need help with? Type a few words or pick a category.'**
+  String askCategoryNamed(String name);
+
+  /// No description provided for @askCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need help with? Type a few words or pick a category.'**
+  String get askCategory;
+
+  /// No description provided for @askSubCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Which of these is it?'**
+  String get askSubCategory;
+
+  /// No description provided for @askSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Which site are you at?'**
+  String get askSite;
+
+  /// No description provided for @askDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened. A sentence or two is enough, and you can add photos.'**
+  String get askDescription;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get skipped;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @changeAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {answer}'**
+  String changeAnswer(String answer);
+
+  /// No description provided for @showAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String showAllCount(int count);
+
+  /// No description provided for @searchRequestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a few words, e.g. ID card'**
+  String get searchRequestHint;
+
+  /// No description provided for @descriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened? At least 10 characters'**
+  String get descriptionHint;
+
+  /// No description provided for @answerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get answerHint;
+
+  /// No description provided for @nothingMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches. Pick a category, then choose Others.'**
+  String get nothingMatches;
+
+  /// No description provided for @descriptionTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write at least 10 characters.'**
+  String get descriptionTooShort;
+
+  /// No description provided for @wholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a whole number.'**
+  String get wholeNumber;
+
+  /// No description provided for @pleaseAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer to go on.'**
+  String get pleaseAnswer;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get chooseDate;
+
+  /// No description provided for @chooseDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and time'**
+  String get chooseDateTime;
+
+  /// No description provided for @hereIsYourRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is your request. Send it?'**
+  String get hereIsYourRequest;
+
+  /// No description provided for @subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get subject;
+
+  /// No description provided for @addPhotoOrFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo or file'**
+  String get addPhotoOrFile;
+
+  /// No description provided for @adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding…'**
+  String get adding;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get sending;
+
+  /// No description provided for @requestNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request could not be sent. Please try again.'**
+  String get requestNotSent;
+
+  /// No description provided for @sentAsTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent as ticket #{number}'**
+  String sentAsTicket(String number);
+
+  /// No description provided for @sentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We will reply in Student Hub and by email. You can add to it from the ticket at any time.'**
+  String get sentNote;
+
+  /// No description provided for @startAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Start another request'**
+  String get startAnother;
+
+  /// No description provided for @creatingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Raising requests is switched off. Please contact Student Support.'**
+  String get creatingOff;
+
+  /// No description provided for @newRequestUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'New request is not available right now. Please try again in a moment.'**
+  String get newRequestUnavailable;
+
+  /// No description provided for @uploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add {name}. Please try again.'**
+  String uploadFailed(String name);
+
+  /// No description provided for @removeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removeFile(String name);
+
+  /// No description provided for @studentHubTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Hub is typing'**
+  String get studentHubTyping;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

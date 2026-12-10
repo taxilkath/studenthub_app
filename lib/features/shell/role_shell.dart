@@ -7,6 +7,7 @@ import '../../core/auth/current_user.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../student/state/student_providers.dart';
+import '../student/ui/new_request_screen.dart';
 import '../student/ui/student_home_screen.dart';
 import '../student/ui/student_tickets_screen.dart';
 import 'shell_tab_request.dart';
@@ -62,7 +63,8 @@ class _RoleShellState extends ConsumerState<RoleShell> {
   Widget _page(int index, ShellTab tab) {
     if (widget.user.role != Role.student) return _PlaceholderPage(tab: tab);
     return switch (index) {
-      0 => StudentHomeScreen(user: widget.user, onNewRequest: () => _openTab(1)),
+      0 => StudentHomeScreen(user: widget.user, onNewRequest: () => _openTab(studentNewRequestTab)),
+      studentNewRequestTab => NewRequestScreen(user: widget.user),
       _studentTicketsTab => const StudentTicketsScreen(),
       _ => _PlaceholderPage(tab: tab),
     };
