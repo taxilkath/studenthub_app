@@ -13,7 +13,7 @@
   "signIn": "Sign in",
   "signOut": "Sign out",
   "signInNetworkError": "Couldn't reach Student Hub. Check your connection and try again.",
-  "microsoftComingSoon": "Microsoft sign-in is coming in the next build.",
+  "microsoftSignInFailed": "Microsoft sign-in didn't finish. Please try again, or ask Student Support if your account isn't set up yet.",
   "serverNotSet": "This build has no server address. Run it with --dart-define=SERVER_URL=https://…",
   "retry": "Try again",
   "home": "Home",

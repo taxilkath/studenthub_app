@@ -50,8 +50,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t reach Student Hub. Check your connection and try again.';
 
   @override
-  String get microsoftComingSoon =>
-      'Microsoft sign-in is coming in the next build.';
+  String get microsoftSignInFailed =>
+      'Microsoft sign-in didn\'t finish. Please try again, or ask Student Support if your account isn\'t set up yet.';
 
   @override
   String get serverNotSet =>

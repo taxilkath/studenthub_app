@@ -169,11 +169,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach Student Hub. Check your connection and try again.'**
   String get signInNetworkError;
 
-  /// No description provided for @microsoftComingSoon.
+  /// No description provided for @microsoftSignInFailed.
   ///
   /// In en, this message translates to:
-  /// **'Microsoft sign-in is coming in the next build.'**
-  String get microsoftComingSoon;
+  /// **'Microsoft sign-in didn\'t finish. Please try again, or ask Student Support if your account isn\'t set up yet.'**
+  String get microsoftSignInFailed;
 
   /// No description provided for @serverNotSet.
   ///

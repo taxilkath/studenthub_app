@@ -38,6 +38,9 @@ class ApiClient {
   final CookieJar cookies;
   String? _csrfToken;
 
+  /// The last CSRF token the server handed out, for forms posted outside GraphQL.
+  String? get csrfToken => _csrfToken;
+
   void _addCsrfToken(RequestOptions options, RequestInterceptorHandler handler) {
     final token = _csrfToken;
     if (token != null) options.headers['X-CSRF-Token'] = token;

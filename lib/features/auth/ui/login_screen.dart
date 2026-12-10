@@ -6,6 +6,7 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/theme/brand_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import 'microsoft_sign_in_screen.dart';
 
 /// Sign-in as on the web mobile app (design 2c): the logo, name and a line on what Student Hub
 /// is for on the application colour, then a white card with Microsoft first and
@@ -166,10 +167,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   void _openMicrosoftSignIn(BuildContext context) {
-    // Microsoft 365 sign-in runs in a web view and keeps the server's session cookie;
-    // it is the next step of Phase 0 (docs/PLAN.md).
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).microsoftComingSoon)),
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const MicrosoftSignInScreen()),
     );
   }
 }
