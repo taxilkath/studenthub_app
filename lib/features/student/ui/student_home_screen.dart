@@ -12,8 +12,7 @@ import '../state/student_providers.dart';
 import 'latest_ticket_card.dart';
 import 'student_ticket_screen.dart';
 
-/// Home for students (design C1 with C3's latest ticket): the greeting on the application colour,
-/// then their latest ticket, the admins' popular answers and quick links, and help articles.
+/// Home for students: a greeting, then their latest ticket, the admins' popular answers and quick links, and help articles.
 class StudentHomeScreen extends ConsumerWidget {
   const StudentHomeScreen({required this.user, required this.onNewRequest, super.key});
 
@@ -88,14 +87,29 @@ class _Greeting extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
-    return Container(
-      color: Theme.of(context).colorScheme.primary,
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-      child: Text(
-        name.isEmpty ? l10n.greetingNoName : l10n.greeting(name),
-        style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w700, height: 1.2),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            name.isEmpty ? l10n.greetingNoName : l10n.greeting(name),
+            style: const TextStyle(color: BrandColors.textDim, fontSize: 15, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            l10n.howCanWeHelp,
+            style: const TextStyle(
+              color: BrandColors.ink,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+              height: 1.25,
+              letterSpacing: -0.3,
+            ),
+          ),
+        ],
       ),
-    );
+    ).animate().fadeIn(duration: 300.ms).slideY(begin: 0.1, duration: 300.ms, curve: Curves.easeOutCubic);
   }
 }
 
@@ -132,9 +146,9 @@ class _LatestTicketPlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 132,
+      height: 190,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
+        color: BrandColors.raised,
         borderRadius: BorderRadius.circular(20),
       ),
     ).animate(onPlay: (controller) => controller.repeat()).shimmer(duration: 1200.ms);

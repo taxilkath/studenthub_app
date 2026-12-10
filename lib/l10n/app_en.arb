@@ -24,14 +24,25 @@
   "notifications": "Notifications",
   "admin": "Admin",
   "account": "Account",
-  "greeting": "How can we help, {name}?",
+  "greeting": "Hello, {name}",
   "@greeting": {
     "placeholders": { "name": { "type": "String" } }
   },
   "comingNext": "This screen is being built next.",
-  "greetingNoName": "How can we help?",
+  "greetingNoName": "Hello",
+  "howCanWeHelp": "How can we help today?",
   "yourLatestTicket": "Your latest ticket",
-  "stepReceived": "Received",
+  "updatedAt": "Updated {time}",
+  "@updatedAt": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "viewTicket": "View ticket",
+  "stageMessageReceived": "We've received your request. Someone from the team will pick it up soon.",
+  "stageMessageInProgress": "Our team is working on this. We'll update you here.",
+  "stageMessageWaitingForYou": "We've replied and need something from you. Open the ticket to answer.",
+  "stageMessageResolved": "We think this is sorted. If it isn't, open the ticket and let us know.",
+  "stageMessageClosed": "This ticket is closed. If you still need help, start a new request.",
+  "myAccount": "My account",
   "stageNew": "New",
   "stageInProgress": "In progress",
   "stageWaitingForYou": "Waiting for you",

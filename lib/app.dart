@@ -29,13 +29,10 @@ class StudentHubApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      // Every screen's top is the application colour, which the server keeps dark enough for white.
+      // Screens are light, so the status bar's icons are dark; the splash and login screens,
+      // on the application colour, switch them to white.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: const SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-        ),
+        value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
         child: child!,
       ),
       home: const _Gate(),

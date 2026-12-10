@@ -86,20 +86,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String greeting(String name) {
-    return 'How can we help, $name?';
+    return 'Hello, $name';
   }
 
   @override
   String get comingNext => 'This screen is being built next.';
 
   @override
-  String get greetingNoName => 'How can we help?';
+  String get greetingNoName => 'Hello';
+
+  @override
+  String get howCanWeHelp => 'How can we help today?';
 
   @override
   String get yourLatestTicket => 'Your latest ticket';
 
   @override
-  String get stepReceived => 'Received';
+  String updatedAt(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String get viewTicket => 'View ticket';
+
+  @override
+  String get stageMessageReceived =>
+      'We\'ve received your request. Someone from the team will pick it up soon.';
+
+  @override
+  String get stageMessageInProgress =>
+      'Our team is working on this. We\'ll update you here.';
+
+  @override
+  String get stageMessageWaitingForYou =>
+      'We\'ve replied and need something from you. Open the ticket to answer.';
+
+  @override
+  String get stageMessageResolved =>
+      'We think this is sorted. If it isn\'t, open the ticket and let us know.';
+
+  @override
+  String get stageMessageClosed =>
+      'This ticket is closed. If you still need help, start a new request.';
+
+  @override
+  String get myAccount => 'My account';
 
   @override
   String get stageNew => 'New';

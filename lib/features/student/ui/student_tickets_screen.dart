@@ -44,9 +44,8 @@ class _StudentTicketsScreenState extends ConsumerState<StudentTicketsScreen> {
 
     return Column(
       children: [
-        Container(
-          color: Theme.of(context).colorScheme.primary,
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -64,19 +63,27 @@ class _StudentTicketsScreenState extends ConsumerState<StudentTicketsScreen> {
                           icon: const Icon(Icons.close),
                           onPressed: () => setState(_search.clear),
                         ),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+                  filled: true,
+                  fillColor: BrandColors.card,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: const BorderSide(color: BrandColors.line),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: const BorderSide(color: BrandColors.line),
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
               SegmentedButton<TicketSort>(
                 showSelectedIcon: false,
                 style: SegmentedButton.styleFrom(
-                  backgroundColor: Colors.white.withValues(alpha: 0.12),
-                  foregroundColor: Colors.white,
-                  selectedBackgroundColor: Colors.white,
-                  selectedForegroundColor: Theme.of(context).colorScheme.primary,
-                  side: BorderSide.none,
+                  backgroundColor: BrandColors.card,
+                  foregroundColor: BrandColors.text,
+                  selectedBackgroundColor: Theme.of(context).colorScheme.primary,
+                  selectedForegroundColor: Colors.white,
+                  side: const BorderSide(color: BrandColors.line),
                 ),
                 segments: [
                   ButtonSegment(value: TicketSort.latestChange, label: Text(l10n.sortLatestChange)),

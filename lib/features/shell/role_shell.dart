@@ -74,12 +74,12 @@ class _RoleShellState extends ConsumerState<RoleShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.productName),
+        titleSpacing: 16,
+        title: const _BrandTitle(),
         actions: [
-          IconButton(
-            tooltip: l10n.signOut,
-            icon: const Icon(Icons.logout),
-            onPressed: () => ref.read(authControllerProvider.notifier).signOut(),
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: _ProfileButton(user: widget.user),
           ),
         ],
       ),
@@ -102,6 +102,126 @@ class _RoleShellState extends ConsumerState<RoleShell> {
 }
 
 const _studentTicketsTab = 2;
+
+/// The Student Hub logo with its name, in the top bar.
+class _BrandTitle extends StatelessWidget {
+  const _BrandTitle();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Image.asset('assets/branding/student_hub_logo.png', height: 34),
+        const SizedBox(width: 10),
+        Text(
+          AppLocalizations.of(context).productName,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: BrandColors.ink, letterSpacing: -0.2),
+        ),
+      ],
+    );
+  }
+}
+
+String _initials(CurrentUser user) {
+  final name = user.fullname.trim().isNotEmpty ? user.fullname.trim() : user.firstname.trim();
+  if (name.isEmpty) return '?';
+  final parts = name.split(RegExp(r'\s+'));
+  final first = parts.first.characters.first;
+  final last = parts.length > 1 ? parts.last.characters.first : '';
+  return (first + last).toUpperCase();
+}
+
+/// The signed-in person's initials; opens their account sheet, which holds sign out.
+class _ProfileButton extends ConsumerWidget {
+  const _ProfileButton({required this.user});
+
+  final CurrentUser user;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final primary = Theme.of(context).colorScheme.primary;
+
+    return Semantics(
+      button: true,
+      label: l10n.myAccount,
+      child: InkResponse(
+        radius: 24,
+        onTap: () => showModalBottomSheet<void>(
+          context: context,
+          showDragHandle: true,
+          backgroundColor: BrandColors.card,
+          builder: (_) => _AccountSheet(user: user),
+        ),
+        child: CircleAvatar(
+          radius: 18,
+          backgroundColor: primary.withValues(alpha: 0.1),
+          child: Text(
+            _initials(user),
+            style: TextStyle(color: primary, fontWeight: FontWeight.w700, fontSize: 14),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AccountSheet extends ConsumerWidget {
+  const _AccountSheet({required this.user});
+
+  final CurrentUser user;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final primary = Theme.of(context).colorScheme.primary;
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 32,
+              backgroundColor: primary.withValues(alpha: 0.1),
+              child: Text(
+                _initials(user),
+                style: TextStyle(color: primary, fontWeight: FontWeight.w700, fontSize: 22),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              user.fullname.isNotEmpty ? user.fullname : user.firstname,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: BrandColors.ink),
+            ),
+            if (user.email.isNotEmpty) ...[
+              const SizedBox(height: 2),
+              Text(user.email, style: const TextStyle(color: BrandColors.textDim)),
+            ],
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: BrandColors.danger,
+                  side: const BorderSide(color: BrandColors.line),
+                ),
+                icon: const Icon(Icons.logout),
+                label: Text(l10n.signOut),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  ref.read(authControllerProvider.notifier).signOut();
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _PlaceholderPage extends StatelessWidget {
   const _PlaceholderPage({required this.tab});

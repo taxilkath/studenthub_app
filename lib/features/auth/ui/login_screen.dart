@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,53 +59,56 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final microsoft = config?.microsoftSignIn ?? false;
     final passwordFormOpen = _showPasswordForm || !microsoft;
 
-    return Scaffold(
-      backgroundColor: appColor,
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _BrandHeader(compact: passwordFormOpen),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: AnimatedSize(
-                          duration: 250.ms,
-                          curve: Curves.easeOutCubic,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Text(l10n.welcomeBack, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-                              const SizedBox(height: 4),
-                              Text(l10n.useWorkOrSchoolAccount, style: const TextStyle(color: BrandColors.textDim)),
-                              const SizedBox(height: 24),
-                              if (microsoft) ...[
-                                FilledButton.icon(
-                                  onPressed: _busy ? null : () => _openMicrosoftSignIn(context),
-                                  icon: const _MicrosoftLogo(),
-                                  label: Text(l10n.signInWithMicrosoft),
-                                ),
-                                const SizedBox(height: 16),
-                                if (!passwordFormOpen)
-                                  TextButton(
-                                    onPressed: () => setState(() => _showPasswordForm = true),
-                                    child: Text(l10n.adminLocalLogin),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      child: Scaffold(
+        backgroundColor: appColor,
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _BrandHeader(compact: passwordFormOpen),
+                    Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: AnimatedSize(
+                            duration: 250.ms,
+                            curve: Curves.easeOutCubic,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(l10n.welcomeBack, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+                                const SizedBox(height: 4),
+                                Text(l10n.useWorkOrSchoolAccount, style: const TextStyle(color: BrandColors.textDim)),
+                                const SizedBox(height: 24),
+                                if (microsoft) ...[
+                                  FilledButton.icon(
+                                    onPressed: _busy ? null : () => _openMicrosoftSignIn(context),
+                                    icon: const _MicrosoftLogo(),
+                                    label: Text(l10n.signInWithMicrosoft),
                                   ),
+                                  const SizedBox(height: 16),
+                                  if (!passwordFormOpen)
+                                    TextButton(
+                                      onPressed: () => setState(() => _showPasswordForm = true),
+                                      child: Text(l10n.adminLocalLogin),
+                                    ),
+                                ],
+                                if (passwordFormOpen) _passwordForm(l10n, microsoft),
                               ],
-                              if (passwordFormOpen) _passwordForm(l10n, microsoft),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
-                    ).animate().fadeIn(duration: 350.ms).slideY(begin: 0.08, curve: Curves.easeOutCubic),
-                  ),
-                ],
+                      ).animate().fadeIn(duration: 350.ms).slideY(begin: 0.08, curve: Curves.easeOutCubic),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

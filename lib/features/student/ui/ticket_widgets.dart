@@ -13,7 +13,32 @@ String stageLabel(AppLocalizations l10n, TicketStage stage) => switch (stage) {
   TicketStage.closed => l10n.stageClosed,
 };
 
-/// The stage's chip colours, as on the web app's ticket cards.
+/// What the stage means for the student, in a sentence.
+String stageMessage(AppLocalizations l10n, TicketStage stage) => switch (stage) {
+  TicketStage.received => l10n.stageMessageReceived,
+  TicketStage.inProgress => l10n.stageMessageInProgress,
+  TicketStage.waitingForYou => l10n.stageMessageWaitingForYou,
+  TicketStage.resolved => l10n.stageMessageResolved,
+  TicketStage.closed => l10n.stageMessageClosed,
+};
+
+IconData stageIcon(TicketStage stage) => switch (stage) {
+  TicketStage.received => Icons.inbox_outlined,
+  TicketStage.inProgress => Icons.autorenew,
+  TicketStage.waitingForYou => Icons.reply,
+  TicketStage.resolved => Icons.check_circle_outline,
+  TicketStage.closed => Icons.lock_outline,
+};
+
+/// The stage's colour, as on the web app's ticket cards.
+Color stageColour(BuildContext context, TicketStage stage) => switch (stage) {
+  TicketStage.received => BrandColors.text,
+  TicketStage.inProgress => Theme.of(context).colorScheme.primary,
+  TicketStage.waitingForYou => BrandColors.warning,
+  TicketStage.resolved || TicketStage.closed => BrandColors.success,
+};
+
+/// The stage as a coloured chip.
 class StageChip extends StatelessWidget {
   const StageChip(this.stage, {super.key});
 
@@ -21,12 +46,7 @@ class StageChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colour = switch (stage) {
-      TicketStage.received => BrandColors.text,
-      TicketStage.inProgress => Theme.of(context).colorScheme.primary,
-      TicketStage.waitingForYou => BrandColors.warning,
-      TicketStage.resolved || TicketStage.closed => BrandColors.success,
-    };
+    final colour = stageColour(context, stage);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

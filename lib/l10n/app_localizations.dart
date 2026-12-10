@@ -238,7 +238,7 @@ abstract class AppLocalizations {
   /// No description provided for @greeting.
   ///
   /// In en, this message translates to:
-  /// **'How can we help, {name}?'**
+  /// **'Hello, {name}'**
   String greeting(String name);
 
   /// No description provided for @comingNext.
@@ -250,8 +250,14 @@ abstract class AppLocalizations {
   /// No description provided for @greetingNoName.
   ///
   /// In en, this message translates to:
-  /// **'How can we help?'**
+  /// **'Hello'**
   String get greetingNoName;
+
+  /// No description provided for @howCanWeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help today?'**
+  String get howCanWeHelp;
 
   /// No description provided for @yourLatestTicket.
   ///
@@ -259,11 +265,53 @@ abstract class AppLocalizations {
   /// **'Your latest ticket'**
   String get yourLatestTicket;
 
-  /// No description provided for @stepReceived.
+  /// No description provided for @updatedAt.
   ///
   /// In en, this message translates to:
-  /// **'Received'**
-  String get stepReceived;
+  /// **'Updated {time}'**
+  String updatedAt(String time);
+
+  /// No description provided for @viewTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'View ticket'**
+  String get viewTicket;
+
+  /// No description provided for @stageMessageReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve received your request. Someone from the team will pick it up soon.'**
+  String get stageMessageReceived;
+
+  /// No description provided for @stageMessageInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is working on this. We\'ll update you here.'**
+  String get stageMessageInProgress;
+
+  /// No description provided for @stageMessageWaitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve replied and need something from you. Open the ticket to answer.'**
+  String get stageMessageWaitingForYou;
+
+  /// No description provided for @stageMessageResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'We think this is sorted. If it isn\'t, open the ticket and let us know.'**
+  String get stageMessageResolved;
+
+  /// No description provided for @stageMessageClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This ticket is closed. If you still need help, start a new request.'**
+  String get stageMessageClosed;
+
+  /// No description provided for @myAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get myAccount;
 
   /// No description provided for @stageNew.
   ///

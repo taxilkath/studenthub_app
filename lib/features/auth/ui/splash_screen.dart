@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,24 +16,27 @@ class SplashScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final appColor = ref.watch(appColorProvider);
 
-    return Scaffold(
-      backgroundColor: appColor,
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset('assets/branding/student_hub_logo.png', width: 96)
-                .animate()
-                .fadeIn(duration: 300.ms)
-                .scale(begin: const Offset(0.9, 0.9), curve: Curves.easeOutBack),
-            const SizedBox(height: 20),
-            Text(
-              AppLocalizations.of(context).productName,
-              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 20),
-            const CollegeDots(),
-          ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      child: Scaffold(
+        backgroundColor: appColor,
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset('assets/branding/student_hub_logo.png', width: 96)
+                  .animate()
+                  .fadeIn(duration: 300.ms)
+                  .scale(begin: const Offset(0.9, 0.9), curve: Curves.easeOutBack),
+              const SizedBox(height: 20),
+              Text(
+                AppLocalizations.of(context).productName,
+                style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 20),
+              const CollegeDots(),
+            ],
+          ),
         ),
       ),
     );
