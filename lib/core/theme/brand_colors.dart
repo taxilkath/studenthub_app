@@ -11,6 +11,12 @@ abstract final class BrandColors {
   static const ukbc = Color(0xFF3FB26A);
   static const fsb = Color(0xFF5B8CF5);
 
+  /// A signed-in student's app takes their college's own colour, from the colleges' websites
+  /// (Dec 2026): UKBC's primary green (ukbusinesscollege.org), FSB's dark blue (fsb.ac.uk's
+  /// `--colour-delta`). LSST students keep the application colour.
+  static const ukbcApp = Color(0xFF129546);
+  static const fsbApp = Color(0xFF1B354D);
+
   static const page = Color(0xFFF4F5F8);
   static const card = Color(0xFFFFFFFF);
   static const ink = Color(0xFF14234B);

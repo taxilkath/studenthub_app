@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:studenthub_app/core/auth/college.dart';
+import 'package:studenthub_app/core/theme/app_theme.dart';
+import 'package:studenthub_app/core/theme/brand_colors.dart';
 import 'package:studenthub_app/features/student/data/student_ticket.dart';
 
 QuickLink link(String label, String url) => QuickLink(label: label, url: Uri.parse(url));
@@ -52,5 +55,13 @@ void main() {
       expect(College.named('Mylsstuff'), isNull);
       expect(College.named('LSST and FSB timetable'), isNull);
     });
+  });
+
+  test("a student's app takes their college's colour; LSST and unknown keep the application colour", () {
+    const red = Color(0xFF8B0000);
+    expect(collegeAppColor(College.ukbc, red), BrandColors.ukbcApp);
+    expect(collegeAppColor(College.fairfield, red), BrandColors.fsbApp);
+    expect(collegeAppColor(College.lsst, red), red);
+    expect(collegeAppColor(null, red), red);
   });
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/services.dart';
 
+import '../auth/college.dart';
 import 'brand_colors.dart';
 
 /// The light theme the web mobile app uses, accented with the application colour.
@@ -97,3 +98,10 @@ ThemeData buildAppTheme(Color appColor) {
     dividerTheme: const DividerThemeData(color: BrandColors.line, space: 1),
   );
 }
+
+/// The colour a student of [college] sees the app in: their college's, else the application colour.
+Color collegeAppColor(College? college, Color appColor) => switch (college) {
+  College.ukbc => BrandColors.ukbcApp,
+  College.fairfield => BrandColors.fsbApp,
+  College.lsst || null => appColor,
+};

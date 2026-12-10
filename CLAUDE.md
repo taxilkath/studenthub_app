@@ -8,7 +8,9 @@ HTTP only. The build plan and its phases are in `docs/PLAN.md`.
 
 - Application colour: admin-chosen setting `studenthub_app_color` (default navy `#14234b`), read from the server's
   `applicationConfig` GraphQL query at start-up. Never hard-code another accent.
-- College colours: LSST `#ef4d5f`, UKBC `#3fb26a`, FSB `#5b8cf5`.
+- College colours: LSST `#ef4d5f`, UKBC `#3fb26a`, FSB `#5b8cf5` (the logo's, on the splash screen).
+- A signed-in student's app colour is their college's, taken from the colleges' websites: UKBC green `#129546`,
+  FSB dark blue `#1b354d`; LSST keeps the application colour. Sign-in and staff keep the application colour.
 - Light palette from the web mobile app (`studenthub/app/frontend/apps/mobile/styles/studenthub-light.css`):
   page `#f4f5f8`, cards `#ffffff`, ink `#14234b`, lines `#d3d9e4`, dim text `#667085`.
 - Font: Inter. Logos in `assets/branding/` are copied from the server repo unchanged.

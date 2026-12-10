@@ -12,14 +12,14 @@ enum College {
     name: 'UK Business College',
     abbreviations: ['ukbc'],
     phrases: ['uk business college', 'ukbusinesscollege'],
-    domains: ['ukbusinesscollege.org', 'ukbc.ac'],
+    domains: ['ukbusinesscollege.org'],
     itSupportEmails: ['IT@ukbusinesscollege.org'],
   ),
   fairfield(
     name: 'Fairfield School of Business',
     abbreviations: ['fsb'],
     phrases: ['fairfield'],
-    domains: ['fairfield.ac'],
+    domains: ['fairfield.ac', 'fsb.ac.uk'],
     itSupportEmails: ['it@fairfield.ac'],
   );
 

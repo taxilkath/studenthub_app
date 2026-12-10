@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/auth/auth_controller.dart';
+import 'core/auth/current_user.dart';
 import 'core/config/app_config.dart';
 import 'core/config/server_config.dart';
 import 'core/theme/app_theme.dart';
@@ -18,10 +19,15 @@ class StudentHubApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Students see the app in their college's colour once signed in; sign-in and staff keep the
+    // application colour.
+    final user = ref.watch(authControllerProvider).value;
+    final student = user != null && user.role == Role.student ? user : null;
+
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).productName,
       debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(ref.watch(appColorProvider)),
+      theme: buildAppTheme(collegeAppColor(student?.college, ref.watch(appColorProvider))),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
