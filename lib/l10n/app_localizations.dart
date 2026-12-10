@@ -1035,6 +1035,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watch the video'**
   String get watchVideo;
+
+  /// No description provided for @contactItSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact IT Support'**
+  String get contactItSupport;
+
+  /// No description provided for @contactItSupportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For technical help, email the {college} IT team.'**
+  String contactItSupportHint(String college);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

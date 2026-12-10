@@ -5,7 +5,7 @@ import 'current_user.dart';
 
 const _currentUserQuery = r'''
 query currentUser {
-  currentUser { id firstname fullname email permissions { names } }
+  currentUser { id firstname fullname email organization { name } permissions { names } }
 }''';
 
 const _loginMutation = r'''

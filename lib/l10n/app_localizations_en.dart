@@ -516,4 +516,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watchVideo => 'Watch the video';
+
+  @override
+  String get contactItSupport => 'Contact IT Support';
+
+  @override
+  String contactItSupportHint(String college) {
+    return 'For technical help, email the $college IT team.';
+  }
 }

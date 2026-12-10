@@ -1,3 +1,5 @@
+import '../../../core/auth/college.dart';
+
 /// Where a student's ticket stands. Student Hub's states are named "4. Awaiting user Response",
 /// "5. Resolved" and so on, and "5. Resolved" is an open state in Zammad, so the names decide as
 /// well as the state types (as `studenthubTicketStage.ts` in the web app). Declared in the order
@@ -77,6 +79,13 @@ class QuickLink {
 
   /// The site a link leads to, shown under its label ("lsst.ac").
   String get site => url.host.replaceFirst(RegExp(r'^www\.'), '');
+
+  /// The college the link is for, when its label or site names one ("LSST Connect").
+  College? get college => College.named(label) ?? College.named(site);
+
+  /// Whether a student of [college] sees the link: links for no college show to everyone, and
+  /// everything shows while the student's college is unknown.
+  bool isFor(College? college) => college == null || this.college == null || this.college == college;
 
   /// Admins' links under Manage → Mobile app (`studenthub_mobile_quick_links`), web links only.
   static List<QuickLink> fromSetting(Object? setting) {

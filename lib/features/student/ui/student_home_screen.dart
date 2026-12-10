@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/auth/college.dart';
 import '../../../core/auth/current_user.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/theme/brand_colors.dart';
@@ -13,7 +14,8 @@ import 'help_articles_screen.dart';
 import 'latest_ticket_card.dart';
 import 'student_ticket_screen.dart';
 
-/// Home for students: a greeting, then their latest ticket, the admins' popular answers and quick links, and help articles.
+/// Home for students: a greeting, then their latest ticket, the admins' popular answers, the quick links
+/// for their college, their college's IT support, and help articles.
 class StudentHomeScreen extends ConsumerWidget {
   const StudentHomeScreen({required this.user, required this.onNewRequest, super.key});
 
@@ -31,7 +33,8 @@ class StudentHomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final latest = ref.watch(latestTicketProvider);
     final answers = ref.watch(popularAnswersProvider).value ?? const <PopularAnswer>[];
-    final links = ref.watch(quickLinksProvider);
+    final college = user.college;
+    final links = ref.watch(quickLinksProvider).where((link) => link.isFor(college)).toList();
     final knowledgeBase = ref.watch(appConfigProvider).value?.setting('kb_active') == true;
 
     final sections = <Widget>[
@@ -46,6 +49,7 @@ class StudentHomeScreen extends ConsumerWidget {
       },
       if (answers.isNotEmpty) _PopularAnswers(answers: answers),
       if (links.isNotEmpty) _QuickLinks(links: links),
+      if (college != null) _ItSupport(college: college),
       if (knowledgeBase)
         _RowCard(icon: Icons.menu_book_outlined, label: l10n.helpArticles, onTap: () => openHelpTopic(context)),
     ];
@@ -273,6 +277,49 @@ class _RowCard extends StatelessWidget {
         trailing: const Icon(Icons.chevron_right, color: BrandColors.textDim),
         onTap: onTap,
       ),
+    );
+  }
+}
+
+/// Their college's IT support emails (the help article "Emailing IT Support."), each opening the
+/// phone's email app.
+class _ItSupport extends StatelessWidget {
+  const _ItSupport({required this.college});
+
+  final College college;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final primary = Theme.of(context).colorScheme.primary;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionTitle(l10n.contactItSupport),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                child: Text(
+                  l10n.contactItSupportHint(college.name),
+                  style: const TextStyle(color: BrandColors.textDim, fontSize: 14),
+                ),
+              ),
+              for (final email in college.itSupportEmails)
+                ListTile(
+                  leading: Icon(Icons.mail_outline, color: primary),
+                  title: Text(email, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  trailing: const Icon(Icons.open_in_new, size: 18, color: BrandColors.textDim),
+                  onTap: () => launchUrl(Uri(scheme: 'mailto', path: email)),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

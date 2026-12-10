@@ -255,5 +255,14 @@
   "thanksForTelling": "Thank you for telling us.",
   "stillNeedHelp": "Still need help?",
   "raiseARequest": "Raise a request",
-  "watchVideo": "Watch the video"
+  "watchVideo": "Watch the video",
+  "contactItSupport": "Contact IT Support",
+  "contactItSupportHint": "For technical help, email the {college} IT team.",
+  "@contactItSupportHint": {
+    "placeholders": {
+      "college": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,3 +1,5 @@
+import 'college.dart';
+
 /// Which app shell a signed-in user gets.
 enum Role { student, agent, admin }
 
@@ -8,6 +10,7 @@ class CurrentUser {
     required this.fullname,
     required this.email,
     required this.permissions,
+    this.organization,
   });
 
   factory CurrentUser.fromGraphql(Map<String, dynamic> user) => CurrentUser(
@@ -16,6 +19,7 @@ class CurrentUser {
     fullname: user['fullname'] as String? ?? '',
     email: user['email'] as String? ?? '',
     permissions: ((user['permissions'] as Map<String, dynamic>?)?['names'] as List? ?? const []).cast<String>().toSet(),
+    organization: (user['organization'] as Map<String, dynamic>?)?['name'] as String?,
   );
 
   final String id;
@@ -23,6 +27,11 @@ class CurrentUser {
   final String fullname;
   final String email;
   final Set<String> permissions;
+
+  /// The organisation's name; for students, their college.
+  final String? organization;
+
+  College? get college => College.of(organization: organization, email: email);
 
   /// Same rule as Zammad's `hasPermission`: `admin` covers `admin.users`, and so on.
   bool can(String permission) =>
