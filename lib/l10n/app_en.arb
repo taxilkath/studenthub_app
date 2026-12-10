@@ -1,0 +1,32 @@
+{
+  "@@locale": "en",
+  "productName": "Student Hub",
+  "tagline": "Support for LSST, UKBC and FSB students and staff",
+  "welcomeBack": "Welcome back!",
+  "useWorkOrSchoolAccount": "Use your work or school account.",
+  "signInWithMicrosoft": "Sign in with Microsoft",
+  "adminLocalLogin": "Admin / local login",
+  "or": "or",
+  "usernameOrEmail": "Username or email",
+  "password": "Password",
+  "required": "This field is required.",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "signInNetworkError": "Couldn't reach Student Hub. Check your connection and try again.",
+  "microsoftComingSoon": "Microsoft sign-in is coming in the next build.",
+  "serverNotSet": "This build has no server address. Run it with --dart-define=SERVER_URL=https://…",
+  "retry": "Try again",
+  "home": "Home",
+  "newRequest": "New request",
+  "tickets": "Tickets",
+  "overviews": "Overviews",
+  "search": "Search",
+  "notifications": "Notifications",
+  "admin": "Admin",
+  "account": "Account",
+  "greeting": "How can we help, {name}?",
+  "@greeting": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "comingNext": "This screen is being built next."
+}
