@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -98,26 +96,6 @@ class StudentApi {
       data: body,
     );
     return TicketOverview.fromJson(response.data!);
-  }
-
-  /// Downloads a file of the ticket with the session into [directory], and returns it.
-  Future<File> downloadAttachment({
-    required int ticketId,
-    required int articleId,
-    required int attachmentId,
-    required String filename,
-    required Directory directory,
-  }) async {
-    final safeName = filename.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
-    final file = File('${directory.path}/$attachmentId-$safeName');
-    await _api.dio.download('/api/v1/ticket_attachment/$ticketId/$articleId/$attachmentId', file.path);
-    return file;
-  }
-
-  /// An image of the ticket (an inline picture in a message), fetched with the session.
-  Future<List<int>> imageBytes(String url) async {
-    final response = await _api.dio.get<List<int>>(url, options: Options(responseType: ResponseType.bytes));
-    return response.data ?? const [];
   }
 }
 

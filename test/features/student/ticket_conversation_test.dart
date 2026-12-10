@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:studenthub_app/core/ui/file_chip.dart';
 import 'package:studenthub_app/features/student/data/ticket_conversation.dart';
 
 Map<String, dynamic> overviewJson({

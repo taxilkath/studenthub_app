@@ -1,18 +1,11 @@
-import 'dart:typed_data';
-
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:open_filex/open_filex.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/config/server_config.dart';
 import '../../../core/theme/brand_colors.dart';
+import '../../../core/ui/file_chip.dart';
+import '../../../core/ui/session_html.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/student_api.dart';
 import '../data/ticket_conversation.dart';
 import 'request_stage.dart';
 
@@ -228,73 +221,23 @@ class _ArticleBubbleState extends State<ArticleBubble> {
   }
 }
 
-class _Body extends ConsumerWidget {
+class _Body extends StatelessWidget {
   const _Body({required this.article, required this.colour});
 
   final Article article;
   final Color colour;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final style = TextStyle(fontSize: 15, height: 1.4, color: colour);
-    if (!article.isHtml) return SelectableText(article.body.trim(), style: style);
-
-    return HtmlWidget(
-      article.body,
-      textStyle: style,
-      onTapUrl: (url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-      customStylesBuilder: (element) => switch (element.localName) {
-        'a' => {'color': colour == Colors.white ? '#ffffff' : '#${_hex(Theme.of(context).colorScheme.primary)}'},
-        'blockquote' => {'margin': '4px 0', 'padding-left': '10px', 'border-left': '2px solid #d3d9e4'},
-        _ => null,
-      },
-      customWidgetBuilder: (element) {
-        if (element.localName != 'img') return null;
-        final source = element.attributes['src'];
-        if (source == null || !_isServerImage(source)) return null;
-        return _SessionImage(url: source);
-      },
-    );
-  }
-
-  static String _hex(Color colour) => colour.toARGB32().toRadixString(16).padLeft(8, '0').substring(2);
-
-  /// Pictures pasted into a message are ticket attachments, which need the session to load.
-  static bool _isServerImage(String source) {
-    if (source.startsWith('/')) return true;
-    final uri = Uri.tryParse(source);
-    return uri != null && uri.host == Uri.parse(ServerConfig.url).host;
+  Widget build(BuildContext context) {
+    if (!article.isHtml) {
+      return SelectableText(article.body.trim(), style: TextStyle(fontSize: 15, height: 1.4, color: colour));
+    }
+    return SessionHtml(article.body, colour: colour);
   }
 }
 
-final _imageProvider = FutureProvider.autoDispose.family<Uint8List, String>((ref, url) async {
-  ref.keepAlive();
-  return Uint8List.fromList(await ref.read(studentApiProvider).imageBytes(url));
-});
-
-class _SessionImage extends ConsumerWidget {
-  const _SessionImage({required this.url});
-
-  final String url;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return switch (ref.watch(_imageProvider(url))) {
-      AsyncData(:final value) => ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: Image.memory(value, fit: BoxFit.contain),
-      ),
-      AsyncError() => const Icon(Icons.broken_image_outlined, color: BrandColors.textDim),
-      _ => Container(
-        height: 120,
-        decoration: BoxDecoration(color: BrandColors.raised, borderRadius: BorderRadius.circular(10)),
-      ),
-    };
-  }
-}
-
-/// A file of a message; tapping downloads it with the session and opens it in the phone's app for it.
-class AttachmentChip extends ConsumerStatefulWidget {
+/// A file of a ticket's message.
+class AttachmentChip extends StatelessWidget {
   const AttachmentChip({
     required this.ticketId,
     required this.articleId,
@@ -306,82 +249,16 @@ class AttachmentChip extends ConsumerStatefulWidget {
   final int ticketId;
   final int articleId;
   final ArticleAttachment attachment;
-
-  /// Drawn on the app colour (the student's own bubble).
   final bool onPrimary;
 
   @override
-  ConsumerState<AttachmentChip> createState() => _AttachmentChipState();
-}
-
-class _AttachmentChipState extends ConsumerState<AttachmentChip> {
-  bool _opening = false;
-
-  Future<void> _open() async {
-    if (_opening) return;
-    final failed = AppLocalizations.of(context).openFileFailed;
-    setState(() => _opening = true);
-    try {
-      final file = await ref
-          .read(studentApiProvider)
-          .downloadAttachment(
-            ticketId: widget.ticketId,
-            articleId: widget.articleId,
-            attachmentId: widget.attachment.id,
-            filename: widget.attachment.name,
-            directory: await getTemporaryDirectory(),
-          );
-      final result = await OpenFilex.open(file.path);
-      if (result.type != ResultType.done && mounted) showChatNotice(context, failed);
-    } catch (_) {
-      if (mounted) showChatNotice(context, failed);
-    } finally {
-      if (mounted) setState(() => _opening = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final foreground = widget.onPrimary ? Colors.white : BrandColors.ink;
-    final attachment = widget.attachment;
-
-    return Material(
-      color: widget.onPrimary ? Colors.white.withValues(alpha: 0.15) : BrandColors.page,
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: _open,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox.square(
-                dimension: 20,
-                child: _opening
-                    ? CircularProgressIndicator(strokeWidth: 2, color: foreground)
-                    : Icon(
-                        attachment.isImage ? Icons.image_outlined : Icons.insert_drive_file_outlined,
-                        size: 20,
-                        color: foreground,
-                      ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  attachment.name,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: foreground, fontWeight: FontWeight.w600, fontSize: 13),
-                ),
-              ),
-              const SizedBox(width: 6),
-              Text(fileSize(attachment.size), style: TextStyle(color: foreground.withValues(alpha: 0.7), fontSize: 12)),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => FileChip(
+    name: attachment.name,
+    size: attachment.size,
+    path: '/api/v1/ticket_attachment/$ticketId/$articleId/${attachment.id}',
+    isImage: attachment.isImage,
+    onPrimary: onPrimary,
+  );
 }
 
 /// "Did this solve your problem?" under a resolved or closed request. Yes closes a resolved

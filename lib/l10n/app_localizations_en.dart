@@ -462,4 +462,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studentHubTyping => 'Student Hub is typing';
+
+  @override
+  String get searchHelpArticles => 'Search help articles…';
+
+  @override
+  String resultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count results', one: '1 result');
+    return '$_temp0';
+  }
+
+  @override
+  String answerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count answers', one: '1 answer');
+    return '$_temp0';
+  }
+
+  @override
+  String get noArticlesMatch => 'No help articles match your search.';
+
+  @override
+  String get articlesUnavailable => 'These help articles are not available.';
+
+  @override
+  String get noArticlesYet => 'There are no help articles yet.';
+
+  @override
+  String get topics => 'Topics';
+
+  @override
+  String get answers => 'Answers';
+
+  @override
+  String get articleUnavailable => 'This help article is not available.';
+
+  @override
+  String get attachments => 'Attachments';
+
+  @override
+  String get wasThisHelpful => 'Was this helpful?';
+
+  @override
+  String get feedbackFailed => 'Your answer could not be saved. Please try again.';
+
+  @override
+  String get thanksForTelling => 'Thank you for telling us.';
+
+  @override
+  String get stillNeedHelp => 'Still need help?';
+
+  @override
+  String get raiseARequest => 'Raise a request';
+
+  @override
+  String get watchVideo => 'Watch the video';
 }

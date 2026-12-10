@@ -9,6 +9,7 @@ import '../../../core/theme/brand_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/student_ticket.dart';
 import '../state/student_providers.dart';
+import 'help_articles_screen.dart';
 import 'latest_ticket_card.dart';
 import 'student_ticket_screen.dart';
 
@@ -46,7 +47,7 @@ class StudentHomeScreen extends ConsumerWidget {
       if (answers.isNotEmpty) _PopularAnswers(answers: answers),
       if (links.isNotEmpty) _QuickLinks(links: links),
       if (knowledgeBase)
-        _RowCard(icon: Icons.menu_book_outlined, label: l10n.helpArticles, onTap: () => showComingNext(context)),
+        _RowCard(icon: Icons.menu_book_outlined, label: l10n.helpArticles, onTap: () => openHelpTopic(context)),
     ];
 
     return RefreshIndicator(
@@ -70,12 +71,6 @@ class StudentHomeScreen extends ConsumerWidget {
       ),
     );
   }
-}
-
-void showComingNext(BuildContext context) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).comingNext)));
 }
 
 class _Greeting extends StatelessWidget {
@@ -189,7 +184,7 @@ class _PopularAnswers extends StatelessWidget {
                 ListTile(
                   leading: Icon(Icons.menu_book_outlined, color: primary),
                   title: Text(answer.title, style: const TextStyle(fontWeight: FontWeight.w500)),
-                  onTap: () => showComingNext(context),
+                  onTap: () => openHelpAnswer(context, answer.id, title: answer.title),
                 ),
               ],
             ],

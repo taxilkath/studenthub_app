@@ -225,5 +225,35 @@
       }
     }
   },
-  "studentHubTyping": "Student Hub is typing"
+  "studentHubTyping": "Student Hub is typing",
+  "searchHelpArticles": "Search help articles…",
+  "resultCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@resultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "answerCount": "{count, plural, =1{1 answer} other{{count} answers}}",
+  "@answerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noArticlesMatch": "No help articles match your search.",
+  "articlesUnavailable": "These help articles are not available.",
+  "noArticlesYet": "There are no help articles yet.",
+  "topics": "Topics",
+  "answers": "Answers",
+  "articleUnavailable": "This help article is not available.",
+  "attachments": "Attachments",
+  "wasThisHelpful": "Was this helpful?",
+  "feedbackFailed": "Your answer could not be saved. Please try again.",
+  "thanksForTelling": "Thank you for telling us.",
+  "stillNeedHelp": "Still need help?",
+  "raiseARequest": "Raise a request",
+  "watchVideo": "Watch the video"
 }

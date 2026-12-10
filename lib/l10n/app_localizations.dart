@@ -939,6 +939,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student Hub is typing'**
   String get studentHubTyping;
+
+  /// No description provided for @searchHelpArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Search help articles…'**
+  String get searchHelpArticles;
+
+  /// No description provided for @resultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 result} other{{count} results}}'**
+  String resultCount(int count);
+
+  /// No description provided for @answerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 answer} other{{count} answers}}'**
+  String answerCount(int count);
+
+  /// No description provided for @noArticlesMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No help articles match your search.'**
+  String get noArticlesMatch;
+
+  /// No description provided for @articlesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'These help articles are not available.'**
+  String get articlesUnavailable;
+
+  /// No description provided for @noArticlesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no help articles yet.'**
+  String get noArticlesYet;
+
+  /// No description provided for @topics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get topics;
+
+  /// No description provided for @answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get answers;
+
+  /// No description provided for @articleUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This help article is not available.'**
+  String get articleUnavailable;
+
+  /// No description provided for @attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachments;
+
+  /// No description provided for @wasThisHelpful.
+  ///
+  /// In en, this message translates to:
+  /// **'Was this helpful?'**
+  String get wasThisHelpful;
+
+  /// No description provided for @feedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer could not be saved. Please try again.'**
+  String get feedbackFailed;
+
+  /// No description provided for @thanksForTelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for telling us.'**
+  String get thanksForTelling;
+
+  /// No description provided for @stillNeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Still need help?'**
+  String get stillNeedHelp;
+
+  /// No description provided for @raiseARequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise a request'**
+  String get raiseARequest;
+
+  /// No description provided for @watchVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the video'**
+  String get watchVideo;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
